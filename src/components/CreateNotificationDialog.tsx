@@ -48,7 +48,7 @@ export default function CreateNotificationDialog({ open, onClose, onCreate }: Pr
             value={text}
             onChange={(e) => setText(e.target.value)}
             multiline minRows={3}
-            inputProps={{ maxLength: 500 }}
+            slotProps={{ htmlInput: { maxLength: 400 } }}
             helperText={`${text.length}/500`}
           />
           <TextField
@@ -66,7 +66,7 @@ export default function CreateNotificationDialog({ open, onClose, onCreate }: Pr
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             multiline minRows={2}
-            inputProps={{ maxLength: 400 }}
+            slotProps={{ htmlInput: { maxLength: 400 } }}
             helperText={`${reason.length}/400`}
           />
         </Stack>

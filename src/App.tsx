@@ -21,7 +21,6 @@ import NotificationsBoard from "./components/NotificationsBoard";
 import CreateNotificationDialog from "./components/CreateNotificationDialog";
 import ReasonDialog from "./components/ReasonDialog";
 
-import "./App.css";
 
 const PAGE_SIZE = 10;
 
@@ -33,7 +32,6 @@ export default function App() {
     );
     const [page, setPage] = React.useState(1);
 
-    // Инициализация
     React.useEffect(() => {
         const cached = loadNotifications();
         if (cached) {
@@ -44,7 +42,6 @@ export default function App() {
     }, []);
 
     const persist = (next: NotificationItem[]) => {
-        // Important: synchronous update to avoid DnD jumpiness
         setItems(next);
         saveNotifications(next);
     };
@@ -64,7 +61,7 @@ export default function App() {
         };
         const updated = [next, ...items];
         persist(updated);
-        setPage(1); // новое уведомление сразу видно
+        setPage(1);
     };
 
     const markAsRead = (id: string) => {
@@ -78,7 +75,6 @@ export default function App() {
         persist(updated);
     };
 
-    // Пагинация
     const { totalPages, safePage, start, pageItems } = React.useMemo(() => {
         const tp = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
         const sp = Math.min(page, tp);
@@ -92,7 +88,6 @@ export default function App() {
         };
     }, [items, page]);
 
-    // Переупорядочивание в пределах текущей страницы, применяем к общему массиву с учётом смещения
     const handleReorderOnPage = (
         oldIndexOnPage: number,
         newIndexOnPage: number
@@ -144,7 +139,6 @@ export default function App() {
                     onReorder={handleReorderOnPage}
                 />
 
-                {/* Пагинация */}
                 <Stack alignItems="center" sx={{ mt: 2 }}>
                     <Pagination
                         count={totalPages}

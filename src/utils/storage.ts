@@ -19,7 +19,6 @@ export function saveNotifications(items: NotificationItem[]) {
     if ('requestIdleCallback' in window) {
       (window as any).requestIdleCallback(write);
     } else {
-      // Defer to next tick to avoid blocking user interactions
       setTimeout(write, 0);
     }
   }, SAVE_DELAY);
