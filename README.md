@@ -1,9 +1,4 @@
-<<<<<<< HEAD
-# reactive-notifications
-# React + TypeScript + Vite
-=======
 ## Панель уведомлений — запуск проекта
->>>>>>> 107bff7 (added readme)
 
 Проект: React + TypeScript + Vite + MUI + dnd-kit
 
